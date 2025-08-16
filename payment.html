@@ -1,0 +1,109 @@
+<!-- Updated payment.html with background and images -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: url('train new.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            color: black;
+        }
+        .container {
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            background: whitesmoke;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.2);
+        }
+        form label, form input, form select, form button {
+            display: block;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Payment Details</h2>
+        <form id="payment-form">
+            <label for="payment-method">Select Payment Method:</label>
+            <select id="payment-method" required>
+                <option value="card">Card Payment</option>
+                <option value="upi">UPI</option>
+                <option value="netbanking">Net Banking</option>
+            </select>
+            
+            <div id="card-details" class="payment-section">
+                <label for="card-number">Card Number:</label>
+                <input type="text" id="card-number">
+                
+                <label for="expiry-date">Expiry Date:</label>
+                <input type="text" id="expiry-date">
+                
+                <label for="cvv">CVV:</label>
+                <input type="text" id="cvv">
+            </div>
+            
+            <div id="upi-details" class="payment-section" style="display: none;">
+                <label for="upi-id">UPI ID:</label>
+                <input type="text" id="upi-id">
+            </div>
+            
+            <div id="netbanking-details" class="payment-section" style="display: none;">
+                <label for="bank">Select Bank:</label>
+                <select id="bank">
+                    <option value="bank1">State Bank of India</option>
+                    <option value="bank2">Canara Bank</option>
+                    <option value="bank3">Indian Bank</option>
+                </select>
+                
+                <label for="netbanking-id">Net Banking ID:</label>
+                <input type="text" id="netbanking-id">
+                
+                <label for="netbanking-password">Password:</label>
+                <input type="password" id="netbanking-password">
+            </div>
+            
+            <button type="submit">Make Payment</button>
+        </form>
+        <p id="payment-message" style="display:none; color: rgb(3, 107, 3); fo nt-weight: bold; margin-top: 20px;">Payment Successful! <br> Your Ticket is reserved !!</p>
+    </div>
+    
+    <script>
+        document.getElementById("payment-method").addEventListener("change", function() {
+            document.querySelectorAll(".payment-section").forEach(section => section.style.display = "none");
+            
+            let selectedMethod = this.value;
+            if (selectedMethod === "card") {
+                document.getElementById("card-details").style.display = "block";
+            } else if (selectedMethod === "upi") {
+                document.getElementById("upi-details").style.display = "block";
+            } else if (selectedMethod === "netbanking") {
+                document.getElementById("netbanking-details").style.display = "block";
+            }
+        });
+        
+        document.getElementById("payment-form").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form refresh
+            document.getElementById("payment-message").style.display = "block";
+        });
+    </script>
+</body>
+</html>

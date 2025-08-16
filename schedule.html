@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Schedule</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Train Schedule</h1>
+        <table>
+            <tr>
+                <th>Train</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Reserve Train At</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+            <tr>
+                <td>Express 101</td>
+                <td>Madurai</td>
+                <td>Chennai</td>
+                <td>2025-03-16</td>
+                <td>10:00 AM</td>
+                <td>
+                    <input type="checkbox" name="station" value="Station Madurai"> Madurai
+                    <input type="checkbox" name="station" value="Station Salem"> Salem
+                    <input type="checkbox" name="station" value="Station Vellore"> Vellore
+                </td>
+                <td>Rs. 500</td>
+                <td><button onclick="bookTicket('Express 101', 'Madurai', 'Chennai', '2025-03-16', '10:00 AM')">Book</button></td>
+            </tr>
+            <tr>
+                <td>Express 102</td>
+                <td>Chennai</td>
+                <td>Madurai</td>
+                <td>2025-03-17</td>
+                <td>09:30 PM</td>
+                <td>
+                    <input type="checkbox" name="station" value="Egmore"> Egmore
+                    <input type="checkbox" name="station" value="Vellore"> Vellore
+                    <input type="checkbox" name="station" value="Madurai"> Madurai
+                </td>
+                <td>Rs. 500</td>
+                <td><button onclick="bookTicket('Express 102', 'Chennai', 'Madurai', '2025-03-17', '09:30 PM')">Book</button></td>
+            </tr>
+            <tr>
+                <td>Express 103</td>
+                <td>Kanyakumari</td>
+                <td>Trichy</td>
+                <td>2025-03-17</td>
+                <td>10:00 AM</td>
+                <td>
+                    <input type="checkbox" name="station" value="Nagarcoil"> Nagarcoil
+                    <input type="checkbox" name="station" value="Madurai"> Madurai
+                    <input type="checkbox" name="station" value="Trichy"> Trichy
+                </td>
+                <td>Rs. 650</td>
+                <td><button onclick="bookTicket('Express 103', 'Kanyakumari', 'Trichy', '2025-03-17', '10:00 AM')">Book</button></td>
+            </tr>
+            <tr>
+                <td>Express 104</td>
+                <td>Tenkasi</td>
+                <td>Virudhunagar</td>
+                <td>2025-03-18</td>
+                <td>12:00 PM</td>
+                <td>
+                    <input type="checkbox" name="station" value="Sengottai"> Sengottai
+                    <input type="checkbox" name="station" value="Sivakasi"> Sivakasi
+                    <input type="checkbox" name="station" value="Virudhunagar"> Virudhunagar
+                </td>
+                <td>Rs. 300</td>
+                <td><button onclick="bookTicket('Express 104', 'Tenkasi', 'Virudhunagar', '2025-03-18', '12:00 PM')">Book</button></td>
+            </tr>
+            <tr>
+                <td>Express 105</td>
+                <td>Erode</td>
+                <td>Madurai</td>
+                <td>2025-03-18</td>
+                <td>05:00 PM</td>
+                <td>
+                    <input type="checkbox" name="station" value="Erode"> Erode
+                    <input type="checkbox" name="station" value="Coimbatore"> Coimbatore
+                    <input type="checkbox" name="station" value="Madurai"> Madurai
+                </td>
+                <td>Rs. 450</td>
+                <td><button onclick="bookTicket('Express 105', 'Erode', 'Madurai', '2025-03-18', '05:00 PM')">Book</button></td>
+            </tr>
+        </table>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
